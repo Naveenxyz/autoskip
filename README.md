@@ -12,19 +12,75 @@ The bar at the top is one episode: dashed parts get skipped, solid parts play. H
 
 ## Install
 
-Download the APK from the [latest release](https://github.com/Naveenxyz/autoskip/releases/latest), turn on network debugging in the TV's developer options, then:
+You need a TV, stick or box that runs **Android TV or Google TV**, Android 8 or newer. If it has the Google Play Store on it, it almost certainly does. Samsung (Tizen), LG (webOS), Roku and Apple TV won't work.
+
+You don't need a computer. It takes about 10 minutes, once.
+
+### 1. Get the Downloader app
+
+On the TV, open the **Play Store**, search for **Downloader by AFTVnews** and install it. It's a free app for downloading files on a TV.
+
+### 2. Let it install apps
+
+Open the TV's **Settings** and find **Unknown sources** or **Install unknown apps**. It's usually in one of these places:
+
+- **Device Preferences → Security & restrictions → Unknown sources**
+- **Apps → Security & restrictions → Unknown sources**
+- **Privacy → Security & restrictions → Unknown sources**
+
+Switch **Downloader** on.
+
+### 3. Install AutoSkip
+
+Open **Downloader**, type this address and select **Go**:
+
+```
+github.com/Naveenxyz/autoskip/releases/download/v0.1/autoskip-0.1.apk
+```
+
+When the download finishes, select **Install**. Typing is easier with the Google TV app on your phone, which has a remote with a keyboard.
+
+### 4. Turn it on
+
+Installing isn't enough: Android makes you switch this kind of app on yourself.
+
+1. Open the TV's **Settings → Device Preferences → Accessibility**. On some TVs it's **Settings → System → Accessibility**.
+2. Select **AutoSkip**, then **Enable**.
+3. Select **OK** when it asks "Use AutoSkip?"
+
+**About that warning:** Android shows the same one for every accessibility app, saying it can read what's on screen and what you type. AutoSkip needs this to find the skip button. It only looks for skip buttons in the apps listed below, and it has no internet permission, so it can't send anything anywhere. The code is all here if you want to check.
+
+### 5. Watch something
+
+Open **AutoSkip** from your apps. The bottom left should say **Ready to skip**. Choose what to skip, then play an episode in Crunchyroll. You don't need to open AutoSkip again.
+
+### If something goes wrong
+
+- **AutoSkip can't be switched on, or says "Restricted setting":** Android 13 and newer can block this for apps from outside the Play Store. Try **Settings → Apps → AutoSkip** and look for **Allow restricted settings**. If your TV doesn't have that option, use the computer method below.
+- **It says "AutoSkip can't run yet":** repeat step 4.
+- **Nothing gets skipped:** AutoSkip can only press a button that's there. If Crunchyroll doesn't show "Skip Intro" for that episode, there's nothing to press. Crunchyroll also has to be in English.
+- **It stopped working:** switch it off and on again in step 4.
+
+To remove it, uninstall AutoSkip like any other app.
+
+<details>
+<summary><b>Installing from a computer instead (adb)</b></summary>
+
+Download the APK from the [latest release](https://github.com/Naveenxyz/autoskip/releases/latest). On the TV, turn on developer options and network (or USB) debugging, then run:
 
 ```
 adb connect <tv-ip>:5555
 adb install -r autoskip-0.1.apk
 ```
 
-Open AutoSkip on the TV and select the status line at the bottom left to turn the service on in Accessibility settings. If your TV hides that screen, use adb. This replaces any other accessibility services you have on:
+Then do step 4 on the TV, or use these commands. They replace any other accessibility services you have on:
 
 ```
 adb shell settings put secure enabled_accessibility_services dev.autoskip/dev.autoskip.SkipService
 adb shell settings put secure accessibility_enabled 1
 ```
+
+</details>
 
 ## Supported apps
 
