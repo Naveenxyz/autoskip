@@ -1,0 +1,5 @@
+build/
+*.keystore
+.tv
+.DS_Store
+.claude/

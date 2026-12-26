@@ -1,0 +1,11 @@
+<!-- packageNames limits which apps send us events. Keep in step with Rules.APPS. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+  android:description="@string/service_desc"
+  android:settingsActivity="dev.autoskip.SettingsActivity"
+  android:packageNames="com.crunchyroll.crunchyroid,com.netflix.ninja,dev.autoskip.testplayer"
+  android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+  android:accessibilityFeedbackType="feedbackGeneric"
+  android:accessibilityFlags="flagIncludeNotImportantViews|flagReportViewIds"
+  android:notificationTimeout="100"
+  android:canRetrieveWindowContent="true"
+  android:canPerformGestures="true"/>
